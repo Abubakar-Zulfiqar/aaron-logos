@@ -1,51 +1,6 @@
 import { Container, Btn } from '../components/ui'
-import { CheckCircle, Check } from '../components/icons'
-
-/* ------------------------------- STEPPER -------------------------------- */
-const CHECKOUT_STEPS = [
-  { n: 1, label: 'Order Details' },
-  { n: 2, label: 'Payment' },
-  { n: 3, label: 'Confirmation' },
-]
-
-function Stepper({ active = 3 }) {
-  return (
-    <div className="flex items-center justify-center">
-      {CHECKOUT_STEPS.map(({ n, label }, i) => {
-        const done = n < active
-        const isActive = n === active
-        const on = done || isActive
-        return (
-          <div key={n} className="flex items-center">
-            <div className="flex items-center gap-2">
-              <span
-                className={`flex h-[30px] w-[30px] items-center justify-center rounded-full text-[13px] font-semibold transition-colors ${
-                  on ? 'bg-brand text-white shadow-[var(--shadow-blue)]' : 'bg-cloud text-subtle'
-                }`}
-              >
-                {done ? <Check className="h-4 w-4" /> : n}
-              </span>
-              <span
-                className={`text-[14px] font-medium transition-colors ${
-                  on ? 'text-brand' : 'text-subtle'
-                }`}
-              >
-                {label}
-              </span>
-            </div>
-            {i < CHECKOUT_STEPS.length - 1 && (
-              <span
-                className={`mx-3 h-[2px] w-16 rounded-full transition-colors ${
-                  n < active ? 'bg-brand' : 'bg-line'
-                }`}
-              />
-            )}
-          </div>
-        )
-      })}
-    </div>
-  )
-}
+import { CheckCircle } from '../components/icons'
+import Stepper from '../components/Stepper'
 
 /* ------------------------- WHAT HAPPENS NEXT DATA ------------------------ */
 const NEXT_STEPS = [
@@ -73,7 +28,7 @@ export default function Confirmation() {
       <Container>
         <Stepper active={3} />
 
-        <div className="mx-auto mt-12 max-w-[640px] rounded-2xl border border-line bg-white p-10 text-center shadow-[var(--shadow-card)]">
+        <div className="mx-auto mt-10 max-w-[640px] rounded-2xl border border-line bg-white p-6 text-center shadow-[var(--shadow-card)] sm:mt-12 sm:p-10">
           {/* success badge */}
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 ring-4 ring-emerald-50">
@@ -113,7 +68,7 @@ export default function Confirmation() {
           </div>
 
           {/* actions */}
-          <div className="mt-8 flex justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Btn to="/">Back to home</Btn>
             <Btn to="/contact" variant="outline">
               Contact support

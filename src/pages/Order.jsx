@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Container, Btn } from '../components/ui'
+import Stepper from '../components/Stepper'
 import {
   ArrowRight,
   Check,
@@ -31,44 +32,6 @@ function UsFlag({ className = '' }) {
         <rect width="9" height="7.54" fill="#3c3b6e" />
       </svg>
     </span>
-  )
-}
-
-/* ------------------------------- STEPPER -------------------------------- */
-/* Reusable across Order / Payment / Confirmation — active + earlier steps
-   are brand-filled, later steps are muted. */
-function Stepper({ active = 1 }) {
-  const steps = [
-    { n: 1, label: 'Order Details' },
-    { n: 2, label: 'Payment' },
-    { n: 3, label: 'Confirmation' },
-  ]
-  return (
-    <div className="flex items-center justify-center">
-      {steps.map((s, i) => (
-        <div key={s.n} className="flex items-center">
-          <div className="flex items-center gap-2">
-            <span
-              className={`flex h-[30px] w-[30px] items-center justify-center rounded-full text-[13px] font-semibold transition-colors ${
-                s.n <= active ? 'bg-brand text-white' : 'bg-mist text-subtle'
-              }`}
-            >
-              {s.n}
-            </span>
-            <span
-              className={`text-[13px] font-medium ${
-                s.n <= active ? 'text-ink' : 'text-subtle'
-              }`}
-            >
-              {s.label}
-            </span>
-          </div>
-          {i < steps.length - 1 && (
-            <span className="mx-4 hidden h-0.5 w-16 rounded-full bg-line sm:block" />
-          )}
-        </div>
-      ))}
-    </div>
   )
 }
 

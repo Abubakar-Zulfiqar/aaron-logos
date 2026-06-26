@@ -2,50 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Container, Btn } from '../components/ui'
 import { Check, Mail, Lock, ArrowLeft } from '../components/icons'
-
-/* ------------------------------- Stepper --------------------------------- */
-const STEPPER = [
-  { n: 1, label: 'Order Details' },
-  { n: 2, label: 'Payment' },
-  { n: 3, label: 'Confirmation' },
-]
-
-function Stepper({ active = 2 }) {
-  return (
-    <div className="flex items-center justify-center gap-3">
-      {STEPPER.map(({ n, label }, i) => {
-        const done = n <= active
-        return (
-          <div key={n} className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <span
-                className={`flex h-[30px] w-[30px] items-center justify-center rounded-full text-[13px] font-semibold transition-colors ${
-                  done ? 'bg-brand text-white' : 'bg-cloud text-subtle'
-                }`}
-              >
-                {n}
-              </span>
-              <span
-                className={`text-[14px] font-semibold ${
-                  done ? 'text-ink' : 'text-subtle'
-                }`}
-              >
-                {label}
-              </span>
-            </div>
-            {i < STEPPER.length - 1 && (
-              <span
-                className={`h-0.5 w-16 rounded-full ${
-                  n < active ? 'bg-brand' : 'bg-line'
-                }`}
-              />
-            )}
-          </div>
-        )
-      })}
-    </div>
-  )
-}
+import Stepper from '../components/Stepper'
 
 /* ------------------------------ Order items ------------------------------ */
 const SUMMARY_ITEMS = [
